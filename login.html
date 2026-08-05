@@ -12,27 +12,32 @@
 </head>
 <body>
     <!-- Encabezado / Navegación -->
-     <header class="encabezado">
+    <header class="encabezado">
         <nav class="barra-navegacion">
             <a href="index.html" class="marca">
                 <span class="logomarca-texto">Scotch & Road</span>
             </a>
+            <div class="contenedor-usuario-lateral">
+                <button type="button" class="boton-usuario-lateral" id="boton-usuario-lateral" aria-label="Ir al acceso" aria-expanded="false">
+                    <svg class="icono-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
             <div class="enlaces-navegacion">
+                <a href="index.html">Inicio</a>
                 <a href="productos.html">Productos</a>
-                <div class="contenedor-usuario">
-                    <button type="button" class="boton-usuario" id="boton-usuario" aria-label="Menú de usuario" aria-expanded="false">
-                        <svg class="icono-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                        </svg>
-                    </button>
-                    <div class="menu-usuario" id="menu-usuario">
-                        <a href="login.html?modo=iniciar-sesion" class="opcion-menu-usuario">Iniciar Sesión</a>
-                        <a href="login.html?modo=registro" class="opcion-menu-usuario">Registrarse</a>
-                    </div>
-                </div>
+                <a href="productos.html#nuevos-ingresos">Novedades</a>
+                <a href="productos.html">Colecciones</a>
                 <button type="button" class="boton-carrito" aria-label="Abrir carrito">
-                    <span class="carrito-icono">🛒</span>
+                    <span class="carrito-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="20" r="1.5"></circle>
+                            <circle cx="18" cy="20" r="1.5"></circle>
+                            <path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H7"></path>
+                        </svg>
+                    </span>
                     <span class="contador-carrito" id="contador-carrito">0</span>
                 </button>
             </div>
@@ -110,10 +115,42 @@
             <div class="seccion-pie">
                 <h3 class="titulo-pie">Redes Sociales</h3>
                 <div class="redes-sociales">
-                    <a href="https://instagram.com" target="_blank" class="enlace-red">Instagram</a>
-                    <a href="https://facebook.com" target="_blank" class="enlace-red">Facebook</a>
-                    <a href="https://twitter.com" target="_blank" class="enlace-red">Twitter</a>
-                    <a href="https://tiktok.com" target="_blank" class="enlace-red">TikTok</a>
+                    <a href="https://instagram.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="3.5"></circle>
+                                <circle cx="17.2" cy="6.8" r="1"></circle>
+                            </svg>
+                        </span>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 8h3V4h-3c-3.3 0-6 2.7-6 6v2H5v4h3v6h4v-6h3l1-4h-4v-2c0-.6.4-1 1-1z"></path>
+                            </svg>
+                        </span>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4l16 16"></path>
+                                <path d="M20 4L4 20"></path>
+                            </svg>
+                        </span>
+                        <span>Twitter</span>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 4v8.5a3.5 3.5 0 1 1-3.5-3.5h.5"></path>
+                                <path d="M14 4c1.3 1.5 3.1 2.5 5 2.5"></path>
+                            </svg>
+                        </span>
+                        <span>TikTok</span>
+                    </a>
                 </div>
             </div>
             <div class="seccion-pie">

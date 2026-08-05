@@ -1,35 +1,60 @@
+/* ===== Suavizado del lateral al hacer scroll ===== */
+(function () {
+    const encabezado = document.querySelector('.encabezado');
+
+    if (!encabezado) return;
+
+    const aplicarEstadoScroll = () => {
+        if (window.scrollY > 16) {
+            encabezado.classList.add('scrolled');
+        } else {
+            encabezado.classList.remove('scrolled');
+        }
+    };
+
+    aplicarEstadoScroll();
+    window.addEventListener('scroll', aplicarEstadoScroll, { passive: true });
+})();
+
 /* ===== Carrusel (movimiento continuo con requestAnimationFrame) ===== */
 (function () {
     const carrusel = document.querySelector('.carrusel');
     const pista = document.querySelector('.carrusel-pista');
     const diapositivas = document.querySelectorAll('.diapositiva');
 
-    if (!pista || !diapositivas.length) return;
+    if (!pista || !diapositivas.length || diapositivas.length < 2) return;
 
-    const cantidadOriginal = diapositivas.length / 2;
+    const originales = Array.from(diapositivas);
+    originales.forEach((diapositiva) => {
+        const clon = diapositiva.cloneNode(true);
+        pista.appendChild(clon);
+    });
+
+    const slidesTotales = document.querySelectorAll('.diapositiva');
     let posicion = 0;
-    let velocidad = 5;
+    let velocidad = 4;
     let pausado = false;
-    let anchoSlide = 0;
+    let puntoReset = 0;
 
-    function calcularAnchoSlide() {
-        // Medir directamente el ancho de una diapositiva
-        if (diapositivas[0]) {
-            anchoSlide = diapositivas[0].offsetWidth;
+    function calcularPuntoReset() {
+        const anchoCarrusel = carrusel ? carrusel.clientWidth : 0;
+
+        if (anchoCarrusel > 0 && slidesTotales.length > 0) {
+            puntoReset = pista.scrollWidth / 2;
+        } else {
+            puntoReset = pista.scrollWidth / 2;
         }
-        // Fallback: calcular desde el ancho total de la pista
-        if (!anchoSlide || anchoSlide <= 0) {
-            anchoSlide = pista.offsetWidth / diapositivas.length;
+
+        if (!puntoReset || slidesTotales.length <= 0) {
+            puntoReset = 0;
         }
     }
 
-    // Calcular inmediatamente, al cargar la página y al redimensionar
-    calcularAnchoSlide();
-    window.addEventListener('load', calcularAnchoSlide);
-    window.addEventListener('resize', calcularAnchoSlide);
-    // Recalcular después de un delay por si las imágenes tardan en cargar
-    setTimeout(calcularAnchoSlide, 500);
-    setTimeout(calcularAnchoSlide, 1500);
+    calcularPuntoReset();
+    window.addEventListener('load', calcularPuntoReset);
+    window.addEventListener('resize', calcularPuntoReset);
+    setTimeout(calcularPuntoReset, 500);
+    setTimeout(calcularPuntoReset, 1500);
 
     if (carrusel) {
         carrusel.addEventListener('mouseenter', () => { pausado = true; });
@@ -37,15 +62,14 @@
     }
 
     function animar() {
-        if (!pausado && anchoSlide > 0) {
+        if (!pausado && puntoReset > 0) {
             posicion += velocidad;
-            const puntoReset = anchoSlide * cantidadOriginal;
 
             if (posicion >= puntoReset) {
-                posicion -= puntoReset;
+                posicion = 0;
             }
 
-            pista.style.transform = `translateX(-${posicion}px)`;
+            pista.style.transform = `translate3d(-${posicion}px, 0, 0)`;
         }
         requestAnimationFrame(animar);
     }
@@ -53,33 +77,14 @@
     requestAnimationFrame(animar);
 })();
 
-/* ===== Menú de usuario desplegable ===== */
+/* ===== Acceso directo del icono de usuario ===== */
 (function () {
-    const botonUsuario = document.getElementById('boton-usuario');
-    const menuUsuario = document.getElementById('menu-usuario');
+    const botonUsuario = document.getElementById('boton-usuario-lateral');
 
-    if (!botonUsuario || !menuUsuario) return;
+    if (!botonUsuario) return;
 
-    botonUsuario.addEventListener('click', (evento) => {
-        evento.stopPropagation();
-        const estaActivo = menuUsuario.classList.toggle('activo');
-        botonUsuario.setAttribute('aria-expanded', estaActivo ? 'true' : 'false');
-    });
-
-    // Cerrar el menú al hacer clic fuera
-    document.addEventListener('click', (evento) => {
-        if (!menuUsuario.contains(evento.target) && !botonUsuario.contains(evento.target)) {
-            menuUsuario.classList.remove('activo');
-            botonUsuario.setAttribute('aria-expanded', 'false');
-        }
-    });
-
-    // Cerrar con tecla Escape
-    document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape') {
-            menuUsuario.classList.remove('activo');
-            botonUsuario.setAttribute('aria-expanded', 'false');
-        }
+    botonUsuario.addEventListener('click', () => {
+        window.location.href = 'login.html?modo=iniciar-sesion';
     });
 })();
 
@@ -102,6 +107,27 @@
         if (evento.key === 'Enter') {
             botonBuscar.click();
         }
+    });
+})();
+
+/* ===== Hover de imagen en tarjetas ===== */
+(function () {
+    const tarjetas = document.querySelectorAll('.tarjeta-producto');
+
+    tarjetas.forEach((tarjeta) => {
+        const imagen = tarjeta.querySelector('.producto-imagen img');
+        const imagenBase = imagen ? imagen.getAttribute('src') : '';
+        const imagenHover = tarjeta.getAttribute('data-imagen-hover');
+
+        if (!imagen || !imagenBase || !imagenHover) return;
+
+        tarjeta.addEventListener('mouseenter', () => {
+            imagen.setAttribute('src', imagenHover);
+        });
+
+        tarjeta.addEventListener('mouseleave', () => {
+            imagen.setAttribute('src', imagenBase);
+        });
     });
 })();
 
@@ -156,6 +182,9 @@
             mostrarCarritoVacio();
             calcularTotales();
             actualizarContador();
+            if (botonCarrito) {
+                botonCarrito.classList.remove('visible');
+            }
             return;
         }
 
@@ -186,6 +215,9 @@
 
         calcularTotales();
         actualizarContador();
+        if (botonCarrito) {
+            botonCarrito.classList.add('visible');
+        }
     }
 
     function agregarArticulo(producto) {
