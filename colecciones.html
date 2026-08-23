@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Colecciones de Scotch & Road.">
+    <title>Colecciones | Scotch &amp; Road</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="barra-navegacion">
+            <a href="index.html" class="marca"><span class="logomarca-texto">Scotch &amp; Road</span></a>
+            <button type="button" class="boton-tema" aria-pressed="false" aria-label="Activar tema claro">&#x1F526;</button>
+            <div class="enlaces-navegacion">
+                <a href="index.html">Inicio</a>
+                <div class="contenedor-usuario-lateral"><button type="button" class="boton-usuario-lateral" id="boton-usuario-lateral" aria-label="Ir al acceso"><svg class="icono-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button></div>
+                <a href="productos.html">Productos</a><a href="novedades.html">Novedades</a><a href="colecciones.html" aria-current="page">Colecciones</a>
+                <button type="button" class="boton-carrito" aria-label="Abrir carrito"><span class="carrito-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H7"/></svg></span><span class="contador-carrito" id="contador-carrito">0</span></button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="cabecera-catalogo"><p class="etiqueta-catalogo">SCOTCH &amp; ROAD / CURATED</p><h1>Nuestras colecciones</h1><p>Elegí la energía que querés llevar.</p></section>
+        <section class="colecciones-grid" aria-label="Colecciones disponibles">
+            <article class="tarjeta-coleccion"><img src="assets/headerremplazo1.jpg" alt="Colección Street Core"><div class="coleccion-contenido"><p>01 / STREET CORE</p><h2>Street Core</h2><span>Prendas urbanas para todos los días.</span><a href="productos.html">Explorar colección</a></div></article>
+            <article class="tarjeta-coleccion"><img src="assets/headerremplazo2.jpg" alt="Colección Essentials"><div class="coleccion-contenido"><p>02 / ESSENTIALS</p><h2>Essentials</h2><span>Las bases que siempre combinan.</span><a href="productos.html">Explorar colección</a></div></article>
+            <article class="tarjeta-coleccion"><img src="assets/headerremplazo3.jpg" alt="Colección Club Y2K"><div class="coleccion-contenido"><p>03 / CLUB Y2K</p><h2>Club Y2K</h2><span>Texturas, contraste y actitud.</span><a href="productos.html">Explorar colección</a></div></article>
+        </section>
+    </main>
+    <div class="sobreposicion-carrito" id="sobreposicion-carrito"></div>
+    <aside class="panel-carrito" id="panel-carrito" aria-label="Carrito de compras"><div class="cabecera-carrito"><h2 class="titulo-carrito">Tu Carrito</h2><button type="button" class="boton-cerrar-carrito" id="boton-cerrar-carrito" aria-label="Cerrar carrito">&times;</button></div><div class="contenido-carrito" id="contenido-carrito"></div><div class="pie-carrito"><div class="linea-resumen"><span>Subtotal</span><span id="subtotal-carrito">$0</span></div><div class="linea-resumen"><span>Envío</span><span id="envio-carrito">$0</span></div><div class="linea-resumen linea-total"><span>Total</span><span id="total-carrito">$0</span></div><button type="button" class="boton-finalizar-compra">Finalizar compra</button></div></aside>
+    <script src="js/main.js"></script>
+</body>
+</html>

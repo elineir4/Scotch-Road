@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Scotch &amp; Road</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="barra-navegacion">
+            <a href="index.html" class="marca"><span class="logomarca-texto">Scotch &amp; Road</span></a>
+            <button type="button" class="boton-tema" aria-pressed="false" aria-label="Activar tema claro">&#x1F526;</button>
+            <div class="enlaces-navegacion">
+                <a href="index.html">Inicio</a>
+                <div class="contenedor-usuario-lateral"><button type="button" class="boton-usuario-lateral" id="boton-usuario-lateral" aria-label="Ir al acceso"><svg class="icono-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button></div>
+                <a href="productos.html" aria-current="page">Productos</a><a href="novedades.html">Novedades</a><a href="colecciones.html">Colecciones</a>
+                <button type="button" class="boton-carrito" aria-label="Abrir carrito"><span class="carrito-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H7"/></svg></span><span class="contador-carrito" id="contador-carrito">0</span></button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="cabecera-catalogo" id="colecciones"><p class="etiqueta-catalogo">SCOTCH &amp; ROAD / 2026</p><h1>Productos</h1><p>Todas las prendas disponibles.</p></section>
+        <section class="seccion-busqueda" aria-label="Buscar productos"><div class="contenedor-busqueda"><input type="search" id="entrada-busqueda" placeholder="Buscar ropa, modelos, categorías..."><button class="boton-buscar" aria-label="Buscar"><img src="assets/search.svg" alt="" class="icono-buscar"></button></div></section>
+        <div class="area-catalogo">
+            <aside class="filtros-laterales" aria-label="Filtrar catálogo"><h2>Filtrar por</h2><button type="button" class="boton-filtro activo" data-filtro="todo">Todo</button><button type="button" class="boton-filtro" data-filtro="pantalones">Pantalones</button><button type="button" class="boton-filtro" data-filtro="abrigos">Abrigos</button><button type="button" class="boton-filtro" data-filtro="remeras">Remeras</button><button type="button" class="boton-filtro" data-filtro="accesorios">Accesorios</button></aside>
+            <section class="nuevos-ingresos catalogo-productos" id="nuevos-ingresos"><h2 class="titulo-seccion">Todas las prendas</h2><div class="contenedor-productos">
+                <article class="tarjeta-producto" data-categoria="pantalones" data-id="1" data-nombre="Pantalón Cargo Negro" data-precio="45000" data-imagen="assets/model2.jpg" data-imagen-hover="assets/model3.jpg"><div class="producto-imagen"><img src="assets/model2.jpg" alt="Pantalón cargo negro"></div><div class="producto-info"><h3 class="producto-nombre">Pantalón Cargo Negro</h3><p class="producto-precio">$45.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="abrigos" data-id="2" data-nombre="Chaqueta Biker Negra" data-precio="85000" data-imagen="assets/model3.jpg" data-imagen-hover="assets/model4.jpg"><div class="producto-imagen"><img src="assets/model3.jpg" alt="Chaqueta biker negra"></div><div class="producto-info"><h3 class="producto-nombre">Chaqueta Biker Negra</h3><p class="producto-precio">$85.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="accesorios" data-id="3" data-nombre="Gorra Básica Negra" data-precio="18000" data-imagen="assets/model4.jpg" data-imagen-hover="assets/model4plus.jpg"><div class="producto-imagen"><img src="assets/model4.jpg" alt="Gorra negra"></div><div class="producto-info"><h3 class="producto-nombre">Gorra Básica Negra</h3><p class="producto-precio">$18.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="remeras" data-id="4" data-nombre="Remera Estampada Negra" data-precio="32000" data-imagen="assets/model5.jpg" data-imagen-hover="assets/model5plus.jpg"><div class="producto-imagen"><img src="assets/model5.jpg" alt="Remera estampada negra"></div><div class="producto-info"><h3 class="producto-nombre">Remera Estampada Negra</h3><p class="producto-precio">$32.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="abrigos" data-id="5" data-nombre="Abrigo Negro" data-precio="55000" data-imagen="assets/model6.jpg" data-imagen-hover="assets/model6plus.jpg"><div class="producto-imagen"><img src="assets/model6.jpg" alt="Jeans negros skinny"></div><div class="producto-info"><h3 class="producto-nombre">Jeans Negro Skinny</h3><p class="producto-precio">$55.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="abrigos" data-id="6" data-nombre="Campera Urbana" data-precio="78000" data-imagen="assets/model1.jpg" data-imagen-hover="assets/img1model.jpg"><div class="producto-imagen"><img src="assets/model1.jpg" alt="Campera urbana"></div><div class="producto-info"><h3 class="producto-nombre">Campera Urbana</h3><p class="producto-precio">$78.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="remeras" data-id="7" data-nombre="Remera Oversize" data-precio="36000" data-imagen=""><div class="producto-imagen producto-imagen-placeholder"><span>Imagen de remera</span></div><div class="producto-info"><h3 class="producto-nombre">Remera Oversize</h3><p class="producto-precio">$36.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="pantalones" data-id="8" data-nombre="Pantalón Wide Leg" data-precio="52000" data-imagen=""><div class="producto-imagen producto-imagen-placeholder"><span>Imagen de pantalón</span></div><div class="producto-info"><h3 class="producto-nombre">Pantalón Wide Leg</h3><p class="producto-precio">$52.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="abrigos" data-id="9" data-nombre="Buzo Canguro" data-precio="64000" data-imagen=""><div class="producto-imagen producto-imagen-placeholder"><span>Imagen de buzo</span></div><div class="producto-info"><h3 class="producto-nombre">Buzo Canguro</h3><p class="producto-precio">$64.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="accesorios" data-id="10" data-nombre="Riñonera Street" data-precio="29000" data-imagen=""><div class="producto-imagen producto-imagen-placeholder"><span>Imagen de accesorio</span></div><div class="producto-info"><h3 class="producto-nombre">Riñonera Street</h3><p class="producto-precio">$29.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="remeras" data-id="11" data-nombre="Top Manga Larga" data-precio="34000" data-imagen=""><div class="producto-imagen producto-imagen-placeholder"><span>Imagen de top</span></div><div class="producto-info"><h3 class="producto-nombre">Top Manga Larga</h3><p class="producto-precio">$34.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+                <article class="tarjeta-producto" data-categoria="abrigos" data-id="12" data-nombre="Campera Puffer" data-precio="98000" data-imagen=""><div class="producto-imagen producto-imagen-placeholder"><span>Imagen de campera</span></div><div class="producto-info"><h3 class="producto-nombre">Campera Puffer</h3><p class="producto-precio">$98.000</p><button type="button" class="boton-agregar-carrito">Agregar al carrito</button></div></article>
+            </div></section>
+        </div>
+    </main>
+    <div class="sobreposicion-carrito" id="sobreposicion-carrito"></div>
+    <aside class="panel-carrito" id="panel-carrito" aria-label="Carrito de compras"><div class="cabecera-carrito"><h2 class="titulo-carrito">Tu Carrito</h2><button type="button" class="boton-cerrar-carrito" id="boton-cerrar-carrito" aria-label="Cerrar carrito">&times;</button></div><div class="contenido-carrito" id="contenido-carrito"></div><div class="pie-carrito"><div class="linea-resumen"><span>Subtotal</span><span id="subtotal-carrito">$0</span></div><div class="linea-resumen"><span>Envío</span><span id="envio-carrito">$0</span></div><div class="linea-resumen linea-total"><span>Total</span><span id="total-carrito">$0</span></div><button type="button" class="boton-finalizar-compra">Finalizar compra</button></div></aside>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -90,7 +90,7 @@
                 return;
             }
 
-            if (contrasena !== confirmarContrasena) {
+            if(contrasena !== confirmarContrasena) {
                 mostrarMensaje(mensajeRegistro, 'Las contraseñas no coinciden.', 'error');
                 return;
             }
@@ -99,6 +99,8 @@
             setTimeout(() => {
                 window.location.href = 'index.html';
             }, 1500);
+
+
         });
     }
 

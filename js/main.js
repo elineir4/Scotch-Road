@@ -1,19 +1,63 @@
-/* ===== Suavizado del lateral al hacer scroll ===== */
+/* ===== Navegación debajo del cintillo ===== */
 (function () {
     const encabezado = document.querySelector('.encabezado');
+    const cintillo = document.querySelector('.banner-promociones');
+    const enlaces = encabezado?.querySelector('.enlaces-navegacion');
+    const enlaceInicio = enlaces?.querySelector('a[href="index.html"]');
+    const enlaceColecciones = Array.from(enlaces?.querySelectorAll('a') || [])
+        .find((enlace) => enlace.textContent.trim() === 'Colecciones');
+    const acceso = encabezado?.querySelector('.contenedor-usuario-lateral');
+    const botonTema = encabezado?.querySelector('.boton-tema');
 
     if (!encabezado) return;
 
-    const aplicarEstadoScroll = () => {
-        if (window.scrollY > 16) {
-            encabezado.classList.add('scrolled');
-        } else {
-            encabezado.classList.remove('scrolled');
-        }
+    if (cintillo) cintillo.insertAdjacentElement('afterend', encabezado);
+    if (enlaces && enlaceInicio && acceso) enlaces.insertBefore(acceso, enlaceInicio);
+    if (enlaceColecciones && botonTema) enlaceColecciones.insertAdjacentElement('afterend', botonTema);
+})();
+
+/* ===== Tema claro / oscuro ===== */
+(function () {
+    const botonTema = document.querySelector('.boton-tema');
+    if (!botonTema) return;
+
+    const aplicarTema = (esClaro) => {
+        document.body.classList.toggle('tema-claro', esClaro);
+        botonTema.setAttribute('aria-pressed', String(esClaro));
+        botonTema.textContent = esClaro ? '\u{1F319}' : '\u{1F526}';
+        botonTema.setAttribute('aria-label', esClaro ? 'Activar tema oscuro' : 'Activar tema claro');
     };
 
-    aplicarEstadoScroll();
-    window.addEventListener('scroll', aplicarEstadoScroll, { passive: true });
+    let temaGuardado = null;
+    try {
+        temaGuardado = localStorage.getItem('tema');
+    } catch (error) {
+        // El selector funciona aunque el navegador no permita almacenamiento local.
+    }
+
+    aplicarTema(temaGuardado === 'claro');
+
+    botonTema.addEventListener('click', () => {
+        const esClaro = !document.body.classList.contains('tema-claro');
+        aplicarTema(esClaro);
+        try {
+            localStorage.setItem('tema', esClaro ? 'claro' : 'oscuro');
+        } catch (error) {
+            // No se requiere almacenamiento para aplicar el tema durante esta visita.
+        }
+    });
+})();
+
+/* ===== Cintillo de promociones continuo ===== */
+(function () {
+    const cintillo = document.querySelector('.cintillo-promocion');
+    const textoPromocion = cintillo?.querySelector('.texto-promocion');
+
+    if (!cintillo || !textoPromocion) return;
+
+    const copiaPromocion = textoPromocion.cloneNode(true);
+    copiaPromocion.setAttribute('aria-hidden', 'true');
+    cintillo.appendChild(copiaPromocion);
 })();
 
 /* ===== Carrusel (movimiento continuo con requestAnimationFrame) ===== */
@@ -25,6 +69,14 @@
     if (!pista || !diapositivas.length || diapositivas.length < 2) return;
 
     const originales = Array.from(diapositivas);
+    // Añadir overlay difuminado a los originales antes de clonar
+    originales.forEach((diapositiva) => {
+        const overlay = document.createElement('div');
+        overlay.className = 'centro-difuminado';
+        diapositiva.appendChild(overlay);
+    });
+
+    // Clonar las diapositivas para crear el loop contínuo
     originales.forEach((diapositiva) => {
         const clon = diapositiva.cloneNode(true);
         pista.appendChild(clon);
@@ -57,8 +109,20 @@
     setTimeout(calcularPuntoReset, 1500);
 
     if (carrusel) {
-        carrusel.addEventListener('mouseenter', () => { pausado = true; });
-        carrusel.addEventListener('mouseleave', () => { pausado = false; });
+        // Pausar al entrar y activar el difuminado al salir (mientras se mueve)
+        carrusel.addEventListener('mouseenter', () => {
+            pausado = true;
+            carrusel.classList.remove('blurring');
+        });
+
+        carrusel.addEventListener('mouseleave', () => {
+            pausado = false;
+            carrusel.classList.add('blurring');
+        });
+        // Empezar con difuminado si no se está pausado
+        if (!pausado) {
+            carrusel.classList.add('blurring');
+        }
     }
 
     function animar() {
@@ -107,6 +171,60 @@
         if (evento.key === 'Enter') {
             botonBuscar.click();
         }
+    });
+})();
+
+/* ===== Filtros del catálogo ===== */
+(function () {
+    const barraFiltros = document.querySelector('.filtros-laterales');
+    const filtrosAdicionales = [
+        ['jeans', 'Jeans'],
+        ['cargo', 'Cargo'],
+        ['camperas', 'Camperas'],
+        ['buzos', 'Buzos'],
+        ['gorras', 'Gorras']
+    ];
+
+    if (barraFiltros) {
+        filtrosAdicionales.forEach(([valor, etiqueta]) => {
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'boton-filtro';
+            boton.dataset.filtro = valor;
+            boton.textContent = etiqueta;
+            barraFiltros.appendChild(boton);
+        });
+    }
+
+    const filtros = document.querySelectorAll('[data-filtro]');
+    const productos = document.querySelectorAll('.tarjeta-producto[data-categoria]');
+
+    if (!filtros.length || !productos.length) return;
+
+    const categoriasExtra = {
+        1: 'cargo',
+        2: 'camperas',
+        3: 'gorras',
+        5: 'jeans',
+        6: 'camperas',
+        9: 'buzos',
+        12: 'camperas'
+    };
+
+    productos.forEach((producto) => {
+        const categoria = categoriasExtra[producto.dataset.id];
+        if (categoria) producto.dataset.categoria += ` ${categoria}`;
+    });
+
+    filtros.forEach((filtro) => {
+        filtro.addEventListener('click', () => {
+            const categoria = filtro.dataset.filtro;
+
+            filtros.forEach((boton) => boton.classList.toggle('activo', boton === filtro));
+            productos.forEach((producto) => {
+                producto.hidden = categoria !== 'todo' && !producto.dataset.categoria.split(' ').includes(categoria);
+            });
+        });
     });
 })();
 
