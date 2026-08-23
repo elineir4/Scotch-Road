@@ -117,6 +117,7 @@ body.tema-claro .pie-pagina {
 }
 
 .boton-usuario-lateral {
+    position: relative;
     width: auto;
     background: transparent;
     border: none;
@@ -134,16 +135,36 @@ body.tema-claro .pie-pagina {
     color: var(--color-texto);
 }
 
+.boton-usuario-lateral.con-sesion {
+    color: var(--color-plata-claro);
+    text-shadow: 0 0 10px rgba(192, 192, 192, 0.6);
+}
+
+.boton-usuario-lateral.con-sesion::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #6bff8a;
+    box-shadow: 0 0 8px rgba(107, 255, 138, 0.8);
+}
+
 .menu-usuario-lateral {
     position: absolute;
     top: calc(100% + 10px);
-    left: 0;
-    width: 100%;
+    right: 0;
+    left: auto;
+    width: max-content;
+    min-width: 200px;
+    max-width: 260px;
     background-color: var(--color-negro-claro);
     border: 1px solid var(--color-borde-claro);
     border-radius: 12px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
-    padding: 8px;
+    padding: 12px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -155,6 +176,38 @@ body.tema-claro .pie-pagina {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+.menu-usuario-nombre {
+    color: var(--color-texto);
+    font-size: 1.1rem;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.menu-usuario-correo {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    word-break: break-all;
+}
+
+.menu-usuario-accion {
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-grafito), var(--color-plata-oscuro));
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    font-family: 'VT323', monospace;
+    font-size: 1.05rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-usuario-accion:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(192, 192, 192, 0.3);
 }
 
 .enlaces-navegacion a {
@@ -1367,6 +1420,99 @@ body.tema-claro .pie-pagina {
 
 .mensaje-autenticacion.exito {
     color: #6bff8a;
+}
+
+.opciones-autenticacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.casilla-recordarme {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-texto-suave);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.casilla-recordarme input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-plata-oscuro);
+    cursor: pointer;
+}
+
+.enlace-cambiar-pestana {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--color-texto-suave);
+    font-family: 'VT323', monospace;
+    font-size: 1rem;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.enlace-cambiar-pestana:hover {
+    color: var(--color-plata-claro);
+}
+
+.aviso-sesion-activa {
+    background-color: var(--color-negro);
+    border: 1px solid var(--color-borde-claro);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.texto-sesion-activa {
+    color: var(--color-texto-suave);
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+}
+
+.texto-sesion-activa strong {
+    color: var(--color-texto);
+    font-weight: 400;
+}
+
+.acciones-sesion-activa {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.boton-sesion-activa {
+    flex: 1;
+    min-width: 130px;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--color-grafito), var(--color-plata-oscuro));
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    font-family: 'VT323', monospace;
+    font-size: 1.05rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-sesion-activa.secundario {
+    background: transparent;
+    border: 1px solid var(--color-borde-claro);
+    color: var(--color-texto-suave);
+}
+
+.boton-sesion-activa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(192, 192, 192, 0.3);
 }
 
 /* ===== Pie de página ===== */

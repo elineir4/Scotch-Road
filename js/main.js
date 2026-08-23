@@ -141,15 +141,111 @@
     requestAnimationFrame(animar);
 })();
 
-/* ===== Acceso directo del icono de usuario ===== */
+/* ===== Acceso / sesión del icono de usuario ===== */
 (function () {
     const botonUsuario = document.getElementById('boton-usuario-lateral');
+    const contenedorUsuario = botonUsuario?.closest('.contenedor-usuario-lateral');
 
-    if (!botonUsuario) return;
+    if (!botonUsuario || !contenedorUsuario) return;
 
-    botonUsuario.addEventListener('click', () => {
-        window.location.href = 'login.html?modo=iniciar-sesion';
+    const autenticacion = window.Autenticacion;
+    const paginaActual = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
+    const esPaginaAcceso = paginaActual === 'login.html' || paginaActual === 'register.html';
+
+    // Sin el módulo de autenticación el icono mantiene el comportamiento simple de ir al acceso.
+    if (!autenticacion) {
+        botonUsuario.addEventListener('click', () => {
+            window.location.href = 'login.html?modo=iniciar-sesion';
+        });
+        return;
+    }
+
+    const menu = document.createElement('div');
+    menu.className = 'menu-usuario-lateral';
+    menu.id = 'menu-usuario-lateral';
+    menu.hidden = true;
+    menu.innerHTML = `
+        <p class="menu-usuario-nombre"></p>
+        <p class="menu-usuario-correo"></p>
+        <button type="button" class="menu-usuario-accion" id="boton-cerrar-sesion">Cerrar sesión</button>
+    `;
+    contenedorUsuario.appendChild(menu);
+
+    const nombreMenu = menu.querySelector('.menu-usuario-nombre');
+    const correoMenu = menu.querySelector('.menu-usuario-correo');
+    const botonCerrarSesion = menu.querySelector('#boton-cerrar-sesion');
+
+    function cerrarMenu() {
+        menu.classList.remove('activo');
+        menu.hidden = true;
+        botonUsuario.setAttribute('aria-expanded', 'false');
+    }
+
+    function abrirMenu() {
+        menu.hidden = false;
+        menu.classList.add('activo');
+        botonUsuario.setAttribute('aria-expanded', 'true');
+    }
+
+    function irAlAcceso() {
+        const redireccion = esPaginaAcceso ? '' : `&redirigir=${encodeURIComponent(paginaActual)}`;
+        window.location.href = `login.html?modo=iniciar-sesion${redireccion}`;
+    }
+
+    function actualizarEstado() {
+        const sesion = autenticacion.obtenerSesion();
+
+        if (sesion) {
+            const nombre = sesion.nombre || sesion.correo;
+            botonUsuario.classList.add('con-sesion');
+            botonUsuario.setAttribute('aria-label', `Cuenta de ${nombre}`);
+            botonUsuario.title = `Sesión iniciada como ${nombre}`;
+            nombreMenu.textContent = nombre;
+            correoMenu.textContent = sesion.correo;
+        } else {
+            botonUsuario.classList.remove('con-sesion');
+            botonUsuario.setAttribute('aria-label', 'Ir al acceso');
+            botonUsuario.title = 'Iniciar sesión';
+            nombreMenu.textContent = '';
+            correoMenu.textContent = '';
+            cerrarMenu();
+        }
+    }
+
+    botonUsuario.addEventListener('click', (evento) => {
+        evento.stopPropagation();
+
+        if (!autenticacion.estaAutenticado()) {
+            irAlAcceso();
+            return;
+        }
+
+        if (menu.classList.contains('activo')) {
+            cerrarMenu();
+        } else {
+            abrirMenu();
+        }
     });
+
+    botonCerrarSesion.addEventListener('click', () => {
+        autenticacion.cerrarSesion();
+        cerrarMenu();
+        if (esPaginaAcceso) {
+            window.location.reload();
+        }
+    });
+
+    document.addEventListener('click', (evento) => {
+        if (!contenedorUsuario.contains(evento.target)) cerrarMenu();
+    });
+
+    document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') cerrarMenu();
+    });
+
+    window.addEventListener('sesion-actualizada', actualizarEstado);
+
+    actualizarEstado();
 })();
 
 /* ===== Búsqueda ===== */

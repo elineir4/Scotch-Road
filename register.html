@@ -68,6 +68,14 @@
                     <input type="password" id="contrasena-iniciar-sesion" placeholder="••••••••" required>
                 </div>
 
+                <div class="opciones-autenticacion">
+                    <label class="casilla-recordarme" for="recordarme">
+                        <input type="checkbox" id="recordarme" checked>
+                        <span>Recordarme</span>
+                    </label>
+                    <button type="button" class="enlace-cambiar-pestana" data-pestana="registro">Crear una cuenta</button>
+                </div>
+
                 <button type="submit" class="boton-autenticacion">Iniciar Sesión</button>
                 <p class="mensaje-autenticacion" id="mensaje-iniciar-sesion"></p>
             </form>
@@ -95,6 +103,10 @@
                 <div class="campo-formulario">
                     <label for="confirmar-contrasena">Confirmar contraseña</label>
                     <input type="password" id="confirmar-contrasena" placeholder="Repetí tu contraseña" required>
+                </div>
+
+                <div class="opciones-autenticacion">
+                    <button type="button" class="enlace-cambiar-pestana" data-pestana="iniciar-sesion">Ya tengo una cuenta</button>
                 </div>
 
                 <button type="submit" class="boton-autenticacion">Registrarse</button>
@@ -224,6 +236,7 @@
         </div>
     </aside>
 
+    <script src="js/autenticacion.js"></script>
     <script src="js/main.js"></script>
     <script src="js/login.js"></script>
 </body>
