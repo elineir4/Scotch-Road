@@ -21,10 +21,23 @@
     const botonTema = document.querySelector('.boton-tema');
     if (!botonTema) return;
 
+    const iconoSol = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+        </svg>
+    `;
+
+    const iconoLuna = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 0 1 11.2 3a8.5 8.5 0 1 0 9.8 9.8Z"></path>
+        </svg>
+    `;
+
     const aplicarTema = (esClaro) => {
         document.body.classList.toggle('tema-claro', esClaro);
         botonTema.setAttribute('aria-pressed', String(esClaro));
-        botonTema.textContent = esClaro ? '\u{1F319}' : '\u{1F526}';
+        botonTema.innerHTML = esClaro ? iconoLuna : iconoSol;
         botonTema.setAttribute('aria-label', esClaro ? 'Activar tema oscuro' : 'Activar tema claro');
     };
 
@@ -107,23 +120,6 @@
     window.addEventListener('resize', calcularPuntoReset);
     setTimeout(calcularPuntoReset, 500);
     setTimeout(calcularPuntoReset, 1500);
-
-    if (carrusel) {
-        // Pausar al entrar y activar el difuminado al salir (mientras se mueve)
-        carrusel.addEventListener('mouseenter', () => {
-            pausado = true;
-            carrusel.classList.remove('blurring');
-        });
-
-        carrusel.addEventListener('mouseleave', () => {
-            pausado = false;
-            carrusel.classList.add('blurring');
-        });
-        // Empezar con difuminado si no se está pausado
-        if (!pausado) {
-            carrusel.classList.add('blurring');
-        }
-    }
 
     function animar() {
         if (!pausado && puntoReset > 0) {
@@ -523,16 +519,202 @@
         renderizarCarrito();
     });
 
+    // Checkout
+    let checkoutModal = document.body.querySelector('.checkout-modal');
+
+    if (!checkoutModal) {
+        checkoutModal = document.createElement('div');
+        checkoutModal.className = 'checkout-modal';
+        checkoutModal.setAttribute('aria-hidden', 'true');
+        checkoutModal.innerHTML = `
+            <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+                <div class="checkout-header">
+                    <h2 class="checkout-title" id="checkout-title">Checkout</h2>
+                    <button type="button" class="checkout-cerrar" aria-label="Cerrar checkout">&times;</button>
+                </div>
+                <div class="checkout-body">
+                    <form class="checkout-formulario" id="form-checkout" novalidate>
+                        <div class="checkout-grupo">
+                            <h3>Datos personales</h3>
+                            <div class="checkout-grid">
+                                <div class="checkout-field">
+                                    <label for="checkout-nombre">Nombre</label>
+                                    <input id="checkout-nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="checkout-field">
+                                    <label for="checkout-apellido">Apellido</label>
+                                    <input id="checkout-apellido" name="apellido" type="text" placeholder="Tu apellido" required>
+                                </div>
+                                <div class="checkout-field full">
+                                    <label for="checkout-email">Email</label>
+                                    <input id="checkout-email" name="email" type="email" placeholder="mail@ejemplo.com" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-grupo">
+                            <h3>Entrega</h3>
+                            <div class="checkout-grid">
+                                <div class="checkout-field full">
+                                    <label for="checkout-direccion">Dirección</label>
+                                    <input id="checkout-direccion" name="direccion" type="text" placeholder="Calle, número, barrio" required>
+                                </div>
+                                <div class="checkout-field">
+                                    <label for="checkout-localidad">Localidad</label>
+                                    <input id="checkout-localidad" name="localidad" type="text" placeholder="Córdoba" required>
+                                </div>
+                                <div class="checkout-field">
+                                    <label for="checkout-cp">Código postal</label>
+                                    <input id="checkout-cp" name="codigoPostal" type="text" placeholder="5000" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-grupo">
+                            <h3>Pago</h3>
+                            <div class="checkout-grid">
+                                <div class="checkout-field full">
+                                    <label for="checkout-tarjeta">Número de tarjeta</label>
+                                    <input id="checkout-tarjeta" name="tarjeta" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="checkout-field">
+                                    <label for="checkout-vencimiento">Vencimiento</label>
+                                    <input id="checkout-vencimiento" name="vencimiento" type="text" placeholder="MM/AA" required>
+                                </div>
+                                <div class="checkout-field">
+                                    <label for="checkout-cvv">CVV</label>
+                                    <input id="checkout-cvv" name="cvv" type="password" inputmode="numeric" placeholder="123" required>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <aside class="checkout-resumen" aria-label="Resumen del pedido">
+                        <h3 class="checkout-title" style="font-size:0.8rem;">Resumen</h3>
+                        <div class="checkout-lista" id="checkout-lista"></div>
+                        <div class="checkout-totales">
+                            <div class="checkout-linea"><span>Subtotal</span><span id="checkout-subtotal">$0</span></div>
+                            <div class="checkout-linea"><span>Envío</span><span id="checkout-envio">$0</span></div>
+                            <div class="checkout-linea total"><span>Total</span><span id="checkout-total">$0</span></div>
+                        </div>
+                        <button type="submit" form="form-checkout" class="checkout-submit">Confirmar pedido</button>
+                        <div class="checkout-message" id="checkout-message" aria-live="polite"></div>
+                    </aside>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(checkoutModal);
+    }
+
+    const checkoutLista = document.getElementById('checkout-lista');
+    const checkoutSubtotal = document.getElementById('checkout-subtotal');
+    const checkoutEnvio = document.getElementById('checkout-envio');
+    const checkoutTotal = document.getElementById('checkout-total');
+    const checkoutMessage = document.getElementById('checkout-message');
+    const checkoutForm = document.getElementById('form-checkout');
+    const cerrarCheckoutButton = checkoutModal.querySelector('.checkout-cerrar');
+
+    function renderizarCheckout() {
+        if (!checkoutLista) return;
+
+        checkoutLista.innerHTML = articulos.map((articulo) => `
+            <div class="checkout-item">
+                <div class="checkout-item-imagen">
+                    <img src="${articulo.imagen}" alt="${articulo.nombre}">
+                </div>
+                <div class="checkout-item-info">
+                    <p class="checkout-item-nombre">${articulo.nombre}</p>
+                    <p class="checkout-item-meta">Cantidad: ${articulo.cantidad} · ${formatearPrecio(articulo.precio)}</p>
+                </div>
+                <strong>${formatearPrecio(articulo.precio * articulo.cantidad)}</strong>
+            </div>
+        `).join('');
+
+        const subtotal = articulos.reduce((sum, articulo) => sum + articulo.precio * articulo.cantidad, 0);
+        const envio = subtotal === 0 || subtotal >= 50000 ? 0 : 4500;
+        const total = subtotal + envio;
+
+        checkoutSubtotal.textContent = formatearPrecio(subtotal);
+        checkoutEnvio.textContent = envio === 0 ? 'Gratis' : formatearPrecio(envio);
+        checkoutTotal.textContent = formatearPrecio(total);
+    }
+
+    function abrirCheckout() {
+        if (!articulos.length) {
+            alert('Tu carrito está vacío. Agregá productos antes de finalizar la compra.');
+            return;
+        }
+
+        renderizarCheckout();
+        checkoutModal.classList.add('activo');
+        checkoutModal.setAttribute('aria-hidden', 'false');
+        cerrarCarrito();
+        document.body.style.overflow = 'hidden';
+        checkoutMessage.textContent = '';
+        checkoutMessage.className = 'checkout-message';
+    }
+
+    function cerrarCheckout() {
+        checkoutModal.classList.remove('activo');
+        checkoutModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (cerrarCheckoutButton) {
+        cerrarCheckoutButton.addEventListener('click', cerrarCheckout);
+    }
+
+    checkoutModal.addEventListener('click', (evento) => {
+        if (evento.target === checkoutModal) {
+            cerrarCheckout();
+        }
+    });
+
+    if (checkoutForm) {
+        checkoutForm.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+
+            const campos = checkoutForm.querySelectorAll('input[required]');
+            let tieneErrores = false;
+
+            campos.forEach((campo) => {
+                if (!campo.value.trim()) {
+                    campo.focus();
+                    tieneErrores = true;
+                }
+            });
+
+            if (tieneErrores) {
+                checkoutMessage.textContent = 'Completá todos los campos para continuar.';
+                checkoutMessage.className = 'checkout-message error';
+                return;
+            }
+
+            checkoutMessage.textContent = '¡Pedido confirmado! Te enviaremos la factura y la confirmación a tu email.';
+            checkoutMessage.className = 'checkout-message success';
+
+            setTimeout(() => {
+                articulos = [];
+                renderizarCarrito();
+                cerrarCheckout();
+            }, 1800);
+        });
+    }
+
+    document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') {
+            if (checkoutModal.classList.contains('activo')) {
+                cerrarCheckout();
+            } else if (panelCarrito.classList.contains('activo')) {
+                cerrarCarrito();
+            }
+        }
+    });
+
     // Finalizar compra
     const botonFinalizarCompra = document.querySelector('.boton-finalizar-compra');
     if (botonFinalizarCompra) {
-        botonFinalizarCompra.addEventListener('click', () => {
-            if (articulos.length === 0) {
-                alert('Tu carrito está vacío. Agregá productos antes de finalizar la compra.');
-                return;
-            }
-            alert('¡Gracias por tu compra! Esta funcionalidad estará disponible pronto.');
-        });
+        botonFinalizarCompra.addEventListener('click', abrirCheckout);
     }
 
     // Inicializar
