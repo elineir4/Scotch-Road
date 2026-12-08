@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scotch & Road</title>
+    <meta name="description" content="Tu próximo outfit empieza acá.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Encabezado / Navegación -->
+    <header class="encabezado">
+        <nav class="barra-navegacion">
+            <a href="index.html" class="marca">
+                <span class="logomarca-texto">Scotch & Road</span>
+            </a>
+            <div class="contenedor-usuario-lateral">
+                <button type="button" class="boton-usuario-lateral" id="boton-usuario-lateral" aria-label="Ir al acceso" aria-expanded="false">
+                    <svg class="icono-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+            <button type="button" class="boton-tema" aria-pressed="false" aria-label="Activar tema claro"></button>
+            <div class="enlaces-navegacion">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="novedades.html">Novedades</a>
+                <a href="colecciones.html">Colecciones</a>
+                <button type="button" class="boton-carrito" aria-label="Abrir carrito">
+                    <span class="carrito-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="20" r="1.5"></circle>
+                            <circle cx="18" cy="20" r="1.5"></circle>
+                            <path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H7"></path>
+                        </svg>
+                    </span>
+                    <span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner de promociones -->
+    <section class="banner-promociones">
+        <div class="cintillo-promocion">
+            <p class="texto-promocion">
+                <span class="oferta-estrella">🔥 Oferta del 50% en toda la colección de invierno!</span>
+                <span class="separador-promo">|</span>
+                <span>Envíos gratis a partir de $50.000</span>
+                <span class="separador-promo">|</span>
+                <span>Nueva colección disponible</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Carrusel de imágenes animadas -->
+    <section class="carrusel" id="carrusel">
+        <div class="carrusel-contenedor">
+            <div class="carrusel-pista">
+                <div class="diapositiva">
+                    <img src="assets/carrusel.jpg" alt="Scotch & Road" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Scotch & Road</h2>
+                        <p class="diapositiva-subtitulo">Tu próximo outfit empieza acá</p>
+                    </div>
+                </div>
+                <div class="diapositiva">
+                    <img src="assets/carrusel2.jpg" alt="Estilo Callejero" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Estilo Callejero</h2>
+                        <p class="diapositiva-subtitulo">Renová tu look</p>
+                    </div>
+                </div>
+                <div class="diapositiva">
+                    <img src="assets/headercarrusel.jpg" alt="Club Y2K" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Club Y2K</h2>
+                        <p class="diapositiva-subtitulo">Vestite para destacar</p>
+                    </div>
+                </div>
+                <div class="diapositiva">
+                    <img src="assets/carrusel3.jpg" alt="Scotch & Road" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Scotch & Road</h2>
+                        <p class="diapositiva-subtitulo">Tu próximo outfit empieza acá</p>
+                    </div>
+                </div>
+                <div class="diapositiva">
+                    <img src="assets/carrusel.jpg" alt="Nueva Colección" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Nueva Colección</h2>
+                        <p class="diapositiva-subtitulo">Moda urbana Y2K</p>
+                    </div>
+                </div>
+                <div class="diapositiva">
+                    <img src="assets/carrusel4.jpg" alt="Estilo Callejero" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Estilo Callejero</h2>
+                        <p class="diapositiva-subtitulo">Renová tu look</p>
+                    </div>
+                </div>
+                <div class="diapositiva">
+                    <img src="assets/carrusel5.jpg" alt="Club Y2K" class="diapositiva-imagen">
+                    <div class="diapositiva-superposicion">
+                        <h2 class="diapositiva-titulo">Club Y2K</h2>
+                        <p class="diapositiva-subtitulo">Vestite para destacar</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carrusel-indicadores"></div>
+        </div>
+    </section>
+
+    <!-- Sección de búsqueda / navegador -->
+    <section class="seccion-busqueda">
+        <div class="contenedor-busqueda">
+            <input type="text" id="entrada-busqueda" placeholder="Buscar ropa, modelos, categorías..." />
+            <button class="boton-buscar" aria-label="Buscar">
+                <img src="assets/search.svg" alt="Buscar" class="icono-buscar">
+            </button>
+        </div>
+    </section>
+
+    <!-- Nuevos ingresos -->
+    <section class="nuevos-ingresos" id="productos">
+        <h2 class="titulo-seccion">Nuevos Ingresos</h2>
+        <div class="contenedor-productos">
+            <div class="tarjeta-producto" data-categoria="pantalones" data-id="2" data-nombre="Pantalón Cargo Negro" data-precio="45000" data-imagen="assets/modelo6.jpg" data-imagen-hover="assets/ropa6.jpg">
+                <div class="producto-imagen">
+                    <img src="assets/modelo6.jpg" alt="Pantalón negro">
+                </div>
+                <div class="producto-info">
+                    <h3 class="producto-nombre">Pantalón Cargo Negro</h3>
+                    <p class="producto-precio">$45.000</p>
+                    <button type="button" class="boton-agregar-carrito">Agregar al carrito</button>
+                </div>
+            </div>
+            <div class="tarjeta-producto" data-categoria="chaquetas" data-id="3" data-nombre="Chaqueta Biker Negra" data-precio="85000" data-imagen="assets/modelo5.jpg" data-imagen-hover="assets/ropa5.jpg">
+                <div class="producto-imagen">
+                    <img src="assets/modelo5.jpg" alt="Chaqueta negra">
+                </div>
+                <div class="producto-info">
+                    <h3 class="producto-nombre">Chaqueta Biker Negra</h3>
+                    <p class="producto-precio">$85.000</p>
+                    <button type="button" class="boton-agregar-carrito">Agregar al carrito</button>
+                </div>
+            </div>
+            <div class="tarjeta-producto" data-categoria="accesorios" data-id="4" data-nombre="Gorra Básica Negra" data-precio="18000" data-imagen="assets/model4.jpg" data-imagen-hover="assets/model4plus.jpg">
+                <div class="producto-imagen">
+                    <img src="assets/model4.jpg" alt="Gorra negra">
+                </div>
+                <div class="producto-info">
+                    <h3 class="producto-nombre">Gorra Básica Negra</h3>
+                    <p class="producto-precio">$18.000</p>
+                    <button type="button" class="boton-agregar-carrito">Agregar al carrito</button>
+                </div>
+            </div>
+            <div class="tarjeta-producto" data-categoria="camisetas" data-id="5" data-nombre="Camiseta Estampada Negra" data-precio="32000" data-imagen="assets/model5.jpg" data-imagen-hover="assets/model5plus.jpg">
+                <div class="producto-imagen">
+                    <img src="assets/model5.jpg" alt="Camiseta negra">
+                </div>
+                <div class="producto-info">
+                    <h3 class="producto-nombre">Camiseta Estampada Negra</h3>
+                    <p class="producto-precio">$32.000</p>
+                    <button type="button" class="boton-agregar-carrito">Agregar al carrito</button>
+                </div>
+            </div>
+            <div class="tarjeta-producto" data-categoria="pantalones" data-id="6" data-nombre="Jeans Negro Skinny" data-precio="55000" data-imagen="assets/model6.jpg" data-imagen-hover="assets/model6plus.jpg">
+                <div class="producto-imagen">
+                    <img src="assets/model6.jpg" alt="Jeans negro">
+                </div>
+                <div class="producto-info">
+                    <h3 class="producto-nombre">Jeans Negro Skinny</h3>
+                    <p class="producto-precio">$55.000</p>
+                    <button type="button" class="boton-agregar-carrito">Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+        <div class="contenedor-ver-todos">
+            <a href="productos.html" class="boton-ver-todos">Ver todos los productos</a>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="seccion-pie">
+                <h3 class="titulo-pie">Scotch & Road</h3>
+                <p class="texto-pie">Tu próximo outfit empieza acá.</p>
+                <p class="contacto-pie"><span class="icono-contacto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"></path><path d="m5 7 7 5 7-5"></path></svg></span><span>info@scotcharoad.com</span></p>
+                <p class="contacto-pie"><span class="icono-contacto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.08 4.18 2 2 0 0 1 5.06 2h3a2 2 0 0 1 2 1.72c.13 1.05.36 2.08.7 3.06a2 2 0 0 1-.45 2.11L9 9.91a16 16 0 0 0 6.09 6.09l.99-.99a2 2 0 0 1 2.11-.45c.98.34 2.01.57 3.06.7A2 2 0 0 1 22 16.92z"></path></svg></span><span>+54 11 1234-5678</span></p>
+                <p class="contacto-pie"><span class="icono-contacto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span><span>Córdoba, Argentina</span></p>
+            </div>
+            <div class="seccion-pie">
+                <h3 class="titulo-pie">Redes Sociales</h3>
+                <div class="redes-sociales">
+                    <a href="https://instagram.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="3.5"></circle>
+                                <circle cx="17.2" cy="6.8" r="1"></circle>
+                            </svg>
+                        </span>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 8h3V4h-3c-3.3 0-6 2.7-6 6v2H5v4h3v6h4v-6h3l1-4h-4v-2c0-.6.4-1 1-1z"></path>
+                            </svg>
+                        </span>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4l16 16"></path>
+                                <path d="M20 4L4 20"></path>
+                            </svg>
+                        </span>
+                        <span>Twitter</span>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" rel="noreferrer" class="enlace-red">
+                        <span class="icono-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 4v8.5a3.5 3.5 0 1 1-3.5-3.5h.5"></path>
+                                <path d="M14 4c1.3 1.5 3.1 2.5 5 2.5"></path>
+                            </svg>
+                        </span>
+                        <span>TikTok</span>
+                    </a>
+                </div>
+            </div>
+            <div class="seccion-pie">
+                <h3 class="titulo-pie">Horario</h3>
+                <p class="texto-pie">Lunes a Viernes: 9:00 - 20:00</p>
+                <p class="texto-pie">Sábados: 10:00 - 18:00</p>
+                <p class="texto-pie">Domingos: Cerrado</p>
+            </div>
+            <div class="seccion-pie">
+                <h3 class="titulo-pie">Medios de Pago</h3>
+                <div class="medios-pago">
+                    <div class="tarjeta-pago" title="Visa">
+                        <svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visa">
+                            <text x="24" y="21" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" font-style="italic" font-weight="800" fill="#1434cb">VISA</text>
+                        </svg>
+                    </div>
+                    <div class="tarjeta-pago" title="Mastercard">
+                        <svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard">
+                            <circle cx="19" cy="16" r="9" fill="#eb001b"/>
+                            <circle cx="29" cy="16" r="9" fill="#f79e1b" fill-opacity=".95"/>
+                            <path d="M24 9.6a9 9 0 0 1 0 12.8 9 9 0 0 1 0-12.8Z" fill="#ff5f00"/>
+                        </svg>
+                    </div>
+                    <div class="tarjeta-pago" title="American Express">
+                        <svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="American Express">
+                            <rect x="5" y="5" width="38" height="22" rx="2" fill="#176fc1"/>
+                            <text x="24" y="15" text-anchor="middle" font-size="5.6" font-family="Arial, sans-serif" font-weight="700" fill="#fff">AMERICAN</text>
+                            <text x="24" y="22" text-anchor="middle" font-size="7" font-family="Arial, sans-serif" font-weight="700" fill="#fff">EXPRESS</text>
+                        </svg>
+                    </div>
+                    <div class="tarjeta-pago" title="Mercado Pago">
+                        <svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mercado Pago">
+                            <text x="24" y="14" text-anchor="middle" font-size="8" font-family="Arial, sans-serif" font-weight="700" fill="#009ee3">mercado</text>
+                            <text x="24" y="23" text-anchor="middle" font-size="9" font-family="Arial, sans-serif" font-weight="700" fill="#009ee3">pago</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pie-inferior">
+            <p>&copy; 2026 Scotch & Road. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Panel lateral del carrito -->
+    <div class="sobreposicion-carrito" id="sobreposicion-carrito"></div>
+    <aside class="panel-carrito" id="panel-carrito" aria-label="Carrito de compras">
+        <div class="cabecera-carrito">
+            <h2 class="titulo-carrito">Tu Carrito</h2>
+            <button type="button" class="boton-cerrar-carrito" id="boton-cerrar-carrito" aria-label="Cerrar carrito">&times;</button>
+        </div>
+        <div class="contenido-carrito" id="contenido-carrito">
+            <!-- Los artículos se renderizan acá -->
+        </div>
+        <div class="pie-carrito">
+            <div class="linea-resumen">
+                <span>Subtotal</span>
+                <span id="subtotal-carrito">$0</span>
+            </div>
+            <div class="linea-resumen">
+                <span>Envío</span>
+                <span id="envio-carrito">$0</span>
+            </div>
+            <div class="linea-resumen linea-total">
+                <span>Total</span>
+                <span id="total-carrito">$0</span>
+            </div>
+            <button type="button" class="boton-finalizar-compra">Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <script src="js/autenticacion.js"></script>
+    <script src="js/catalogo.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

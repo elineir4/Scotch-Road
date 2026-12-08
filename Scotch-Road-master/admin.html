@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | Scotch &amp; Road</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="barra-navegacion">
+            <a href="index.html" class="marca">
+                <span class="logomarca-texto">Scotch &amp; Road</span>
+            </a>
+            <div class="contenedor-usuario-lateral">
+                <button type="button" class="boton-usuario-lateral" id="boton-usuario-lateral" aria-label="Cuenta" aria-expanded="false">
+                    <svg class="icono-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+            <button type="button" class="boton-tema" aria-pressed="false" aria-label="Activar tema claro"></button>
+            <div class="enlaces-navegacion">
+                <a href="index.html">Ver tienda</a>
+                <a href="productos.html">Productos</a>
+                <a href="admin.html" aria-current="page">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <!-- Estado de carga / acceso denegado -->
+        <section id="admin-gate" class="admin-gate">
+            <p class="admin-etiqueta">SCOTCH &amp; ROAD / BACKOFFICE</p>
+            <h1 id="admin-gate-titulo">Verificando acceso...</h1>
+            <p id="admin-gate-texto">Comprobando credenciales de administrador.</p>
+            <div id="admin-gate-acciones" class="admin-gate-acciones"></div>
+        </section>
+
+        <!-- Contenido del panel (solo visible para admin) -->
+        <div id="admin-contenido" hidden>
+            <section class="admin-cabecera">
+                <div>
+                    <p class="admin-etiqueta">SCOTCH &amp; ROAD / ADMINISTRACIÓN</p>
+                    <h1>Panel de Control</h1>
+                </div>
+                <div class="admin-cabecera-acciones">
+                    <button type="button" class="admin-btn admin-btn-primario" id="btn-nuevo-producto">+ Nueva prenda</button>
+                    <button type="button" class="admin-btn" id="btn-refrescar">Actualizar</button>
+                </div>
+            </section>
+
+            <!-- KPIs -->
+            <section class="admin-kpis" aria-label="Resumen de la tienda">
+                <article class="kpi-card">
+                    <span class="kpi-label">Ingresos</span>
+                    <strong class="kpi-valor" id="kpi-ingresos">$0</strong>
+                    <span class="kpi-meta">Pedidos no cancelados</span>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-label">Pedidos</span>
+                    <strong class="kpi-valor" id="kpi-pedidos">0</strong>
+                    <span class="kpi-meta" id="kpi-pendientes">0 pendientes</span>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-label">Prendas activas</span>
+                    <strong class="kpi-valor" id="kpi-productos">0</strong>
+                    <span class="kpi-meta" id="kpi-stock-bajo">0 con stock bajo</span>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-label">Usuarios</span>
+                    <strong class="kpi-valor" id="kpi-usuarios">0</strong>
+                    <span class="kpi-meta">Cuentas registradas</span>
+                </article>
+            </section>
+
+            <!-- Pestañas -->
+            <nav class="admin-tabs" role="tablist" aria-label="Secciones de administración">
+                <button type="button" class="admin-tab activa" data-tab="productos" role="tab" aria-selected="true">Productos</button>
+                <button type="button" class="admin-tab" data-tab="pedidos" role="tab" aria-selected="false">Pedidos</button>
+                <button type="button" class="admin-tab" data-tab="usuarios" role="tab" aria-selected="false">Usuarios</button>
+            </nav>
+
+            <!-- Sección Productos -->
+            <section class="admin-seccion activa" id="tab-productos">
+                <div class="admin-toolbar">
+                    <input type="search" id="filtro-productos-admin" class="admin-input" placeholder="Buscar prenda por nombre, categoría o tag...">
+                    <select id="filtro-estado-productos" class="admin-select">
+                        <option value="todos">Todos los estados</option>
+                        <option value="activos">Solo visibles</option>
+                        <option value="ocultos">Solo ocultos</option>
+                        <option value="stock-bajo">Stock bajo (≤ 3)</option>
+                    </select>
+                </div>
+                <div class="admin-tabla-wrap">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>Prenda</th>
+                                <th>Categoría</th>
+                                <th>Colección</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-productos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sección Pedidos -->
+            <section class="admin-seccion" id="tab-pedidos">
+                <div class="admin-toolbar">
+                    <select id="filtro-estado-pedidos" class="admin-select">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="pagado">Pagado</option>
+                        <option value="preparando">Preparando</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <div id="lista-pedidos" class="admin-pedidos-lista"></div>
+            </section>
+
+            <!-- Sección Usuarios -->
+            <section class="admin-seccion" id="tab-usuarios">
+                <div class="admin-tabla-wrap">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Registro</th>
+                                <th>Rol</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-usuarios"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal Crear / Editar Producto -->
+    <div class="admin-modal" id="modal-producto" aria-hidden="true">
+        <div class="admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-producto-titulo">
+            <div class="admin-modal-header">
+                <h2 id="modal-producto-titulo">Nueva prenda</h2>
+                <button type="button" class="admin-modal-cerrar" id="cerrar-modal-producto" aria-label="Cerrar">&times;</button>
+            </div>
+            <form id="form-producto" class="admin-form">
+                <input type="hidden" id="prod-id">
+                <div class="admin-form-grid">
+                    <div class="admin-field full">
+                        <label for="prod-nombre">Nombre *</label>
+                        <input id="prod-nombre" type="text" required placeholder="Ej: Buzo Oversize Negro">
+                    </div>
+                    <div class="admin-field">
+                        <label for="prod-precio">Precio (ARS) *</label>
+                        <input id="prod-precio" type="number" min="0" step="1" required placeholder="45000">
+                    </div>
+                    <div class="admin-field">
+                        <label for="prod-stock">Stock *</label>
+                        <input id="prod-stock" type="number" min="0" step="1" required placeholder="10">
+                    </div>
+                    <div class="admin-field">
+                        <label for="prod-categoria">Categoría *</label>
+                        <select id="prod-categoria" required>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="abrigos">Abrigos</option>
+                            <option value="remeras">Remeras</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="prod-coleccion">Colección</label>
+                        <select id="prod-coleccion">
+                            <option value="">Sin colección</option>
+                        </select>
+                    </div>
+                    <div class="admin-field full">
+                        <label for="prod-tags">Tags (opcional)</label>
+                        <input id="prod-tags" type="text" placeholder="Ej: cargo, jeans, camperas, buzos, gorras">
+                    </div>
+                    <div class="admin-field">
+                        <label>Foto principal *</label>
+                        <input type="hidden" id="prod-imagen">
+                        <div class="admin-upload-box">
+                            <img id="prod-preview" src="" alt="Vista previa principal" class="admin-preview-img" hidden>
+                            <div class="admin-upload-placeholder" id="prod-preview-vacio">Sin foto</div>
+                            <div class="admin-upload-controles">
+                                <label for="prod-file-imagen" class="admin-btn admin-btn-chico">Subir foto</label>
+                                <input id="prod-file-imagen" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                                <span class="admin-upload-estado" id="estado-upload-imagen">JPG, PNG, WEBP o AVIF (máx. 5 MB)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-field">
+                        <label>Foto hover (opcional)</label>
+                        <input type="hidden" id="prod-imagen-hover">
+                        <div class="admin-upload-box">
+                            <img id="prod-preview-hover" src="" alt="Vista previa hover" class="admin-preview-img" hidden>
+                            <div class="admin-upload-placeholder" id="prod-preview-hover-vacio">Sin foto</div>
+                            <div class="admin-upload-controles">
+                                <div class="admin-acciones-celda">
+                                    <label for="prod-file-hover" class="admin-btn admin-btn-chico">Subir foto</label>
+                                    <button type="button" class="admin-btn admin-btn-chico" id="btn-quitar-hover" hidden>Quitar</button>
+                                </div>
+                                <input id="prod-file-hover" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                                <span class="admin-upload-estado" id="estado-upload-hover">Si no subís, usa la foto principal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-field full admin-checks-inline">
+                        <label><input type="checkbox" id="prod-novedad"> Marcar como Novedad</label>
+                        <label><input type="checkbox" id="prod-activo" checked> Visible en la tienda</label>
+                    </div>
+                    <div class="admin-field full">
+                        <label for="prod-descripcion">Descripción</label>
+                        <textarea id="prod-descripcion" rows="2" placeholder="Detalles de la prenda..."></textarea>
+                    </div>
+                </div>
+                <p id="form-producto-error" class="admin-error"></p>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-btn" id="cancelar-modal-producto">Cancelar</button>
+                    <button type="submit" class="admin-btn admin-btn-primario">Guardar prenda</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+    <script src="js/autenticacion.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

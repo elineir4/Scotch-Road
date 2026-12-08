@@ -1,0 +1,6 @@
+node_modules/
+.env
+tienda.db
+tienda.db-shm
+tienda.db-wal
+uploads/
